@@ -1,0 +1,29 @@
+when:
+  - event: ["push"]
+    branch: ["main"]
+
+engine: microvm
+image: nixos
+
+dependencies: [nodejs, coreutils, curl, glibc]
+
+environment:
+  SITE_PATH: "dist"
+  SITE_NAME: "rishab-garg.de"
+  WISP_HANDLE: "vme.moe"
+
+steps:
+  - name: build
+    command: |
+      export PATH="$HOME/.nix-profile/bin:$PATH"
+      npm ci
+      npm run build
+  - name: deploy
+    command: |
+      npm install --global --prefix "$HOME/.local" wispctl@2.1.2
+      export PATH="$HOME/.local/bin:$PATH"
+      wispctl deploy "$WISP_HANDLE" \
+        --path "$SITE_PATH" \
+        --site "$SITE_NAME" \
+        --password "$WISP_APP_PASSWORD" \
+        --yes
