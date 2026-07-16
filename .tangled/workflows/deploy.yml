@@ -1,11 +1,12 @@
 when:
-  - event: ["push"]
-    branch: ["main"]
+  - event: push
+    branch: main
 
 engine: microvm
 image: nixos
 
-dependencies: [nodejs, coreutils, curl, glibc]
+dependencies:
+  - nodejs_24
 
 environment:
   SITE_PATH: "dist"
