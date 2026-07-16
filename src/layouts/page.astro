@@ -1,20 +1,7 @@
 ---
-import Footer from "@components/Footer.astro";
-import { metadata } from "@/defaults";
+import Footer from "../components/Footer.astro";
 
-import "@fontsource/dm-serif-display";
-import "@fontsource-variable/dm-sans";
-
-const defaultTitle = metadata.title;
-const defaultDesc = metadata.description;
-
-interface Props {
-  title?: string;
-  description?: string;
-}
-
-const { title = defaultTitle, description = defaultDesc } =
-  Astro.props as Props;
+import "../styles/global.css";
 ---
 
 <!doctype html>
@@ -23,20 +10,7 @@ const { title = defaultTitle, description = defaultDesc } =
     <!--Metadata -->
     <meta charset="UTF-8" />
 
-    <title>{title}</title>
-    <meta property="og:title" content={title} />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Website| Rishab Garg" />
-    <meta property="og:image" content="summary_large_image.png" />
-    <meta property="og:description" name="description" content={description} />
-    <meta property="og:url" content="https://rishab-garg.de/" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:creator" content="@rishab_garg" />
-    <meta name="twitter:site" content="@rishab_garg" />
-    <meta name="twitter:image" content="summary_large_image.png" />
-
+    <title>Rishab Garg</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <link rel="icon" href="/favicon.ico" />
@@ -48,8 +22,6 @@ const { title = defaultTitle, description = defaultDesc } =
 
     <meta name="msapplication-TileColor" content="#da532c" />
     <meta name="theme-color" content="#282c34" />
-
-    <meta content="#da532c" data-react-helmet="true" name="theme-color" />
 
     <link rel="me" href="https://mastodon.social/@risgar" />
 
@@ -77,7 +49,7 @@ const { title = defaultTitle, description = defaultDesc } =
       class="bg-black h-[6vmax] aspect-square
       absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2
       rounded-full
-      bg-gradient-to-r from-cyan to-purple-500 opacity-80
+      bg-linear-to-r from-cyan to-purple-500 opacity-80
       -z-20"
     >
     </div>
