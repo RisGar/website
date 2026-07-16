@@ -29,8 +29,7 @@ export default {
       },
     },
     fontFamily: {
-      sans: ["DM Sans Variable", "sans-serif"],
-      serif: ["DM Serif Display", "serif"],
+      sans: ["system-ui", "-apple-system", "sans-serif"],
     },
   },
   plugins: [],
