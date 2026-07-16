@@ -1,32 +1,72 @@
-# From https://github.com/akirak/flake-templates
-# SPDX-License-Identifier: Unlicense
 {
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-  };
-
   outputs =
     { nixpkgs, ... }:
     let
-      eachSystem =
-        f:
-        nixpkgs.lib.genAttrs nixpkgs.lib.systems.flakeExposed (system: f nixpkgs.legacyPackages.${system});
+      lib = nixpkgs.lib;
+      forAllSystems = lib.genAttrs lib.systems.flakeExposed;
     in
     {
-      devShells = eachSystem (pkgs: {
-        default =
-          with pkgs;
-          mkShell {
-            packages = [
-              nodejs_24
+      packages = forAllSystems (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        {
+          default =
+            with pkgs;
+            buildNpmPackage {
+              pname = "unity-website";
+              version = "1.0.0";
+              src = ./.;
 
-              pnpm_10
+              nodejs = nodejs_24;
 
-              nodePackages.typescript
-              nodePackages.typescript-language-server
-              astro-language-server
-            ];
-          };
-      });
+              npmDeps = importNpmLock { npmRoot = ./.; };
+
+              inherit (importNpmLock) npmConfigHook;
+
+              dontNpmInstall = true;
+              npmBuildScript = "build";
+
+              installPhase = ''
+                runHook preInstall
+                mkdir -p "$out"
+                cp -r public/. "$out"/
+                runHook postInstall
+              '';
+            };
+        }
+      );
+
+      devShells = forAllSystems (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        {
+          default =
+            with pkgs;
+            pkgs.mkShellNoCC {
+              packages = [
+                importNpmLock.hooks.linkNodeModulesHook
+                nodejs_24
+                git
+                git-lfs
+              ];
+
+              npmDeps = importNpmLock.buildNodeModules {
+                npmRoot = ./.;
+                nodejs = nodejs_24;
+              };
+
+            };
+        }
+      );
     };
+
+  inputs = {
+    nixpkgs = {
+      url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
+    };
+  };
 }

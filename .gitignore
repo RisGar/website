@@ -27,8 +27,9 @@ pnpm-debug.log*
 !.yarn/sdks
 !.yarn/versions
 
-# astro content collections
+# generated types 
 .astro
 
-# direnv
+# nix 
 .direnv/
+.npmrc
