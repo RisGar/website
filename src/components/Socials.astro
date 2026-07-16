@@ -1,0 +1,38 @@
+---
+---
+
+<div
+  id="vme-atproto-widget"
+  class="max-w-120 rounded-xl border border-slate-200 bg-white p-4 font-sans text-slate-900"
+>
+  <div id="vme-profile-header" class="mb-3.5 flex items-center gap-3">
+    <div>
+      <strong class="text-base">@vme.moe</strong>
+      <div class="text-[13px] text-slate-500">AT Protocol / Atmosphere Identity</div>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap gap-2">
+    <a href="https://bsky.app/profile/did:plc:mfihrp3su3tfvttzjzzzolqe" target="_blank" rel="noopener noreferrer" class="rounded-md bg-[#0085ff] px-3 py-1.5 text-sm font-medium text-white no-underline">Bluesky</a>
+    <a href="https://tangled.org/did:plc:mfihrp3su3tfvttzjzzzolqe" target="_blank" rel="noopener noreferrer" class="rounded-md bg-slate-100 px-3 py-1.5 text-sm font-medium text-slate-900 no-underline">Tangled</a>
+    <a href="https://pckt.blog/b/vme-moe" target="_blank" rel="noopener noreferrer" class="rounded-md bg-slate-100 px-3 py-1.5 text-sm font-medium text-slate-900 no-underline">pckt</a>
+    <a href="https://linkblogs.skyreader.app/did:plc:mfihrp3su3tfvttzjzzzolqe" target="_blank" rel="noopener noreferrer" class="rounded-md bg-slate-100 px-3 py-1.5 text-sm font-medium text-slate-900 no-underline">Skyreader</a>
+    <a href="https://pdsls.dev/at://did:plc:mfihrp3su3tfvttzjzzzolqe" target="_blank" rel="noopener noreferrer" class="rounded-md bg-slate-100 px-3 py-1.5 text-sm font-medium text-slate-900 no-underline">AT Repo</a>
+  </div>
+</div>
+
+<script>
+  fetch('https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=vme.moe')
+    .then(r => r.ok ? r.json() : null)
+    .then(data => {
+      if (!data) return;
+      document.getElementById('vme-profile-header')!.innerHTML = `
+        ${data.avatar ? `<img src="${data.avatar}" alt="${data.handle}" class="size-11 rounded-full object-cover">` : ''}
+        <div>
+          <strong class="text-base">${data.displayName || data.handle}</strong>
+          <div class="text-[13px] text-slate-500">@${data.handle} · ${data.followersCount ?? 0} followers</div>
+        </div>
+      `;
+    })
+    .catch(() => {});
+</script>
