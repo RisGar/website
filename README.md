@@ -1,31 +1,10 @@
-# My personal website
+# website
 
-My personal portfolio website built using the Astro framework and Svelte components.
+[![built with nix](https://builtwithnix.org/badge.svg)](https://builtwithnix.org)
 
-## Installation
+my personal portfolio website built using astro
 
-Install dependencies
+## license
 
-```bash
-  yarn install
-```
-
-## Commands
-
-To run the dev server locally at `localhost:3000`
-
-```bash
-  yarn dev
-```
-
-To build your production site to `./dist/`
-
-```bash
-  yarn build
-```
-
-To preview your build locally before deploying
-
-```bash
-  yarn preview
-```
+as this is my personal website and there is no unique or creative code involved,
+i have decided to publish this without a license.
